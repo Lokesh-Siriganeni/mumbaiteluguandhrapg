@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telugu Andhra PG Hostel in Mumbai | Affordable Accommodation</title>
+    <meta
+      name="description"
+      content="Looking for a Telugu Andhra PG hostel in Mumbai? We offer safe, affordable accommodation with homely food, free Wi-Fi, and easy access to major hubs for students and professionals."
+    />
+    <meta
+      name="keywords"
+      content="Telugu Andhra PG hostel, Mumbai PG accommodation, hostel for Telugu students, Andhra PG in Mumbai, affordable Telugu hostel, Mumbai Telugu PG for professionals"
+    />
+    <meta name="author" content="Your Hostel Name" />
+
+    <style>
+      /* General Styling */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        margin: 0;
+        padding: 0;
+      }
+      .banner-section {
+        position: relative;
+        background-image: url("https://res.cloudinary.com/dx1qxaknp/image/upload/v1730646595/cpkyvmohinixozs4lhbl.png");
+        background-size: cover;
+        background-position: center;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .banner-text {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #ffc107;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        text-align: center;
+        animation: fade-in-out 4s infinite;
+      }
+
+      @keyframes fade-in-out {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Refer & Earn Section */
+      .refer-section {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .refer-section h2 {
+        font-size: 2rem;
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .refer-section p {
+        font-size: 1rem;
+        color: #666;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* Step Styling */
+      .step {
+        display: flex;
+        align-items: center;
+        background-color: #f9f9f9;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .step:hover {
+        transform: scale(1.03);
+        background-color: #f7f3d1;
+      }
+
+      .step-icon {
+        font-size: 2rem;
+        color: #e67e22;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+
+      .step-content h3 {
+        font-size: 1.3rem;
+        color: #2980b9;
+        margin: 0;
+      }
+
+      .step-content p {
+        margin: 5px 0 0;
+        color: #555;
+        font-size: 0.95rem;
+      }
+
+      /* Contact Options */
+      .contact-buttons {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .contact-button {
+        display: flex;
+        align-items: center;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        cursor: pointer;
+        max-width: 180px; /* Limit button width */
+        width: 100%; /* Full width within max-width */
+        text-align: center;
+        justify-content: center;
+      }
+
+      .whatsapp-button {
+        background-color: #25d366;
+      }
+      .call-button {
+        background-color: #34b7f1;
+      }
+      .email-button {
+        background-color: #ea4335;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .banner-text {
+          font-size: 1.5rem;
+        }
+        .refer-section {
+          padding: 20px;
+        }
+        .step-content h3 {
+          font-size: 1.1rem;
+        }
+        .step-content p {
+          font-size: 0.85rem;
+        }
+        .contact-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .contact-button {
+          max-width: 100%; /* Full width on mobile */
+          width: auto;
+          margin-bottom: 10px;
+        }
+      }
+
+      .order-section h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .custom-button {
+        color: white;
+        background-color: #ffc107;
+        width: 130px;
+        height: 45px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 10px;
+      }
+
+      /* Popup Modal Styling */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+      }
+
+      .modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 20px;
+        width: 80%;
+        max-width: 500px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .modal-content h2 {
+        color: #333;
+      }
+
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close:hover {
+        color: #000;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        background-color: #333;
+        color: white;
+        position: relative;
+      }
+
+      .navbar .logo {
+        width: 110px;
+      }
+
+      .navbar .nav-links {
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar .nav-links a {
+        color: #fff;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .navbar .nav-links a:hover {
+        color: #ffc107;
+      }
+
+      /* Hamburger Menu Button for Smaller Devices */
+      .hamburger {
+        display: none;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .hamburger div {
+        width: 100%;
+        height: 4px;
+        background-color: #ffc107;
+        margin: 6px 0;
+        border-radius: 2px;
+      }
+
+      /* Dropdown Menu Styling */
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 20px;
+        top: 60px;
+        background-color: #fff;
+        min-width: 150px;
+        border: 1px solid #ddd;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        border-radius: 5px;
+      }
+
+      .dropdown-content a {
+        display: block;
+        padding: 10px 15px;
+        text-decoration: none;
+        color: #333;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #ffc107;
+        color: white;
+      }
+
+      /* Responsive Styling */
+      @media (max-width: 768px) {
+        .navbar .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: inline-block;
+        }
+      }
+      footer {
+        background-color: #333; /* Dark background */
+        color: #fff; /* White text */
+        text-align: center; /* Center align text */
+        padding: 20px 0; /* Add vertical padding */
+        font-family: Arial, sans-serif; /* Default font */
+      }
+
+      footer a {
+        color: #f39c12; /* Highlight color for links */
+        text-decoration: none; /* Remove underline */
+        margin: 0 10px; /* Space between links */
+      }
+
+      footer a:hover {
+        text-decoration: underline; /* Add underline on hover */
+      }
+
+      .footer-content {
+        max-width: 800px; /* Limit content width */
+        margin: 0 auto; /* Center the content */
+      }
+
+      .footer-socials {
+        margin-top: 10px;
+      }
+
+      .footer-socials a {
+        display: inline-block;
+        margin: 0 5px;
+        font-size: 18px;
+      }
+
+      #scrollToTop {
+        position: fixed;
+        bottom: 120px;
+        right: 20px;
+        background-color: #ffc107;
+        border: none;
+        cursor: pointer;
+        z-index: 1000;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      #scrollToTop.show {
+        opacity: 1; /* Fully visible */
+        visibility: visible; /* Visible */
+      }
+
+      #scrollToTop svg {
+        width: 24px;
+        height: 24px;
+        color: black;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html">
+        <img
+          src="https://res.cloudinary.com/dx1qxaknp/image/upload/v1729429912/tt6s3psenijouxw6ijk2.png"
+          class="logo"
+          alt="Biryani Delight Logo"
+        />
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="price.html">Prices</a>
+        <a href="contact.html">Contact</a>
+        <a href="hyderabad_biriyani.html">Hyderabad Biryani</a>
+        <a href="refer_and_earn.html">Refer & Earn</a>
+      </div>
+      <div class="hamburger" id="menuButton">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="dropdown-content" id="dropdownContent">
+        <a href="index.html">Home</a>
+        <a href="price.html">Prices</a>
+        <a href="contact.html">Contact</a>
+        <a href="hyderabad_biriyani.html">Hyderabad Biryani</a>
+        <a href="refer_and_earn.html">Refer & Earn</a>
+      </div>
+    </nav>
+
+    <!-- Banner Section -->
+    <section class="banner-section">
+      <div class="banner-overlay">
+        <h1 class="banner-text" id="rotatingText">Refer Now, Earn ₹500!</h1>
+      </div>
+    </section>
+
+    <section class="refer-section">
+      <h2>Refer Your Friends & Earn Exciting Rewards!</h2>
+      <p>
+        Unlock amazing rewards by referring your friends to join the Telugu
+        Andhra PG community. Earn cash in your wallet while helping your friends
+        find their ideal living space.
+      </p>
+
+      <div class="step">
+        <div class="step-icon">📢</div>
+        <div class="step-content">
+          <h3>Step 1: Spread the Word</h3>
+          <p>
+            Share the benefits of living at Telugu Andhra PG with your friends
+            and invite them to become part of our community.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">📞</div>
+        <div class="step-content">
+          <h3>Step 2: Contact Us</h3>
+          <p>
+            Encourage your friends to reach out to us at +91 9819745933 to learn
+            about our amazing amenities.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">📝</div>
+        <div class="step-content">
+          <h3>Step 3: Complete the Registration</h3>
+          <p>
+            Your friend must complete registration to enjoy the Telugu Andhra PG
+            experience.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">💰</div>
+        <div class="step-content">
+          <h3>Step 4: Make the Security Deposit</h3>
+          <p>
+            To qualify for rewards, your friend needs to make a security
+            deposit.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">🎉</div>
+        <div class="step-content">
+          <h3>Step 5: Earn Your Reward</h3>
+          <p>
+            Once the deposit is confirmed, your reward will be transferred
+            through PhonePe, Google Pay, or Paytm.
+          </p>
+        </div>
+      </div>
+
+      <h3>Who Can Participate?</h3>
+      <p>
+        Everyone! Start referring your friends today and enjoy amazing rewards!
+      </p>
+
+      <!-- Contact Options -->
+      <div class="contact-buttons">
+        <a
+          href="https://wa.me/+919819745933"
+          target="_blank"
+          class="contact-button whatsapp-button"
+        >
+          <img
+            src="https://img.icons8.com/color/48/000000/whatsapp--v1.png"
+            width="20"
+          />
+          <span>WhatsApp Us</span>
+        </a>
+        <a href="tel:+919819745933" class="contact-button call-button">
+          <img
+            src="https://img.icons8.com/color/48/000000/phone.png"
+            width="20"
+          />
+          <span>Call Us</span>
+        </a>
+        <a
+          href="mailto:teluguandhrapg@gmail.com"
+          class="contact-button email-button"
+        >
+          <img
+            src="https://img.icons8.com/color/48/000000/gmail-new.png"
+            width="20"
+          />
+          <span>Mail Us</span>
+        </a>
+      </div>
+    </section>
+    <button id="scrollToTop" aria-label="Scroll to top">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+        <path
+          d="M5 10l7-7m0 0l7 7m-7-7v18"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <footer>
+      <div class="footer-content">
+        <h3>Contact us</h3>
+        <i class="fas fa-phone" style="color: #ffc107"></i>
+        <a href="tel:+91 9819745933">+91 9819745933</a>
+        <br />
+        <i
+          class="fas fa-envelope"
+          style="color: #ffc107; margin-right: 8px"
+        ></i>
+        <a href="mailto:teluguandhrapg@gmail.com">teluguandhrapg@gmail.com</a>
+        <!-- <div class="footer-socials">
+          <a href="#" aria-label="Telegram">Telegram</a> |
+          <a href="#" aria-label="Instagram">Twitter</a> |
+          <a href="#" aria-label="Twitter">LinkedIn</a>
+        </div> -->
+      </div>
+      <p>&copy; 2024 Telugu Andhra PG & Hostels. All Rights Reserved.</p>
+    </footer>
+    <script>
+      // Rotating Banner Text
+      const texts = [
+        "Refer Now, Earn ₹500!",
+        "Join Us Today!",
+        "Help Your Friends Find the Perfect PG",
+      ];
+      let index = 0;
+      setInterval(() => {
+        document.getElementById("rotatingText").innerText = texts[index];
+        index = (index + 1) % texts.length;
+      }, 3000);
+
+      var menuButton = document.getElementById("menuButton");
+      var dropdown = document.getElementById("dropdownContent");
+
+      // Add event listener for the menu button
+      menuButton.addEventListener("click", function () {
+        console.log("Dropdown toggled");
+        // Check current display style and toggle
+        if (dropdown.style.display === "block") {
+          dropdown.style.display = "none";
+        } else {
+          dropdown.style.display = "block";
+        }
+      });
+
+      // Handle window resize event
+      window.addEventListener("resize", function () {
+        // Check if the window width is greater than 768px (or your breakpoint for mobile)
+        if (window.innerWidth > 768) {
+          // Ensure dropdown is hidden on larger screens
+          dropdown.style.display = "none";
+        }
+      });
+
+      const navbar = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "F12" || (e.ctrlKey && e.shiftKey && e.key === "I")) {
+          e.preventDefault();
+        }
+      });
+
+      const scrollToTopBtn = document.getElementById("scrollToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          scrollToTopBtn.classList.add("show");
+        } else {
+          scrollToTopBtn.classList.remove("show");
+        }
+      });
+
+      scrollToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+Select Substr(Ldbo.Fn_getContractdetails(ldFibs.Firmnumber,
+                                         2021,
+                                         Sauda.Cclearexchcode,
+                                         Sauda.Cclearbooktypecode,
+                                         Sauda.Nclearvallan,
+                                         Ldfibs.Oowncode,
+                                         Sauda.Compcode,
+                                         Sauda.nInstitutionalmarker,
+                                         Cldetail.Institute,
+                                         Cldetail.Fii,
+                                         Cldetail.Warehousing,
+                                         Sauda.nProductcode,
+                                         Sauda.Strikeprice,
+                                         Sauda.Optiontype,
+                                         ' ',
+                                         Cldetail.nNriclient,
+                                         Sauda.Buysell),
+              3,
+              instr(Substr(Ldbo.Fn_getContractdetails(ldFibs.Firmnumber,
+                                                      2021,
+                                                      Sauda.Cclearexchcode,
+                                                      Sauda.Cclearbooktypecode,
+                                                      Sauda.Nclearvallan,
+                                                      Ldfibs.Oowncode,
+                                                      Sauda.Compcode,
+                                                      Sauda.nInstitutionalmarker,
+                                                      Cldetail.Institute,
+                                                      Cldetail.Fii,
+                                                      Cldetail.Warehousing,
+                                                      Sauda.nProductcode,
+                                                      Sauda.Strikeprice,
+                                                      Sauda.Optiontype,
+                                                      ' ',
+                                                      Cldetail.nNriclient,
+                                                      Sauda.Buysell),
+                           3,
+                           10),
+                    '|') - 1) as ContractNo,
+       Ldfibs.cTermcode as Party_Code,
+       Decode(Sauda.Cclearexchcode,
+              'BSE ',
+              Compexist.cBsecode,
+              Compexist.cNseSymbol) || ' ' || case
+         when (trim(Compexist.series) = 'W3') then
+          Compexist.series
+         else
+          ''
+       end as Scrip_Cd,
+       Sum(Sauda.Quantity) as Tradeqty,
+       ' ' as Series,
+       ' ' as Order_no,
+       Trunc(Case
+               When Sum(Sauda.Quantity) != 0 Then
+                Sum(Sauda.Quantity * Sauda.Market) / Sum(Sauda.Quantity)
+               Else
+                0
+             End,
+             4) as MarketRate,
+       Sauda.Dtoftran as Sauda_date,
+       decode(Sauda.Buysell, 'B', 1, 2) as Sell_buy,
+       Trunc(Case
+               When Sum(Sauda.Quantity) != 0 Then
+                Sum(Sauda.Quantity * Sauda.Final_Rat1) / Sum(Sauda.Quantity)
+               Else
+                0
+             End,
+             4) as NetRate,
+       Sum(Sauda.Quantity * Sauda.Final_Rat1) as Amount,
+       0 as Ins_chrg,
+       0 as turn_tax,
+       0 as other_chrg,
+       0 as sebi_tax,
+       0 as Broker_chrg,
+       0 as Service_tax,
+Round(Decode(Sauda.Buysell,
+                    'B',
+                    Round(Sum(Sauda.Quantity * Sauda.Final_rat1), 2),
+                    Round((Sum(Sauda.Quantity * Sauda.Final_rat1)) * -1, 2)),
+             2) as Trade_amount,
+       Decode(Sauda.Cclearexchcode,
+              'BSE ',
+              Sauda.Nclearvallan,
+              Sauda.Vallan) as sett_no,
+       Trunc(Case
+               When Sum(Sauda.Quantity) != 0 Then
+                Sum(Sauda.Quantity * Sauda.Final_rat1) / Sum(Sauda.Quantity)
+               Else
+                0
+             End,
+             4) as N_NetRate,
+       Sauda.Cclearbooktypecode as sett_type,
+       Tblexchangeparameters.cSebiregistrationnumber as brokersebino,
+       ' ' As Auctionpart,
+       Case
+         When Decode(Sauda.Cclearexchcode,
+                     'BSE ',
+                     Compexist.cBsecode,
+                     Compexist.cNseSymbol) || ' ' || case
+                when (trim(Compexist.series) = 'W3') then
+                 Compexist.series
+                else
+                 ''
+              end = Lag(Decode(Sauda.Cclearexchcode,
+                               'BSE ',
+                               Compexist.cBsecode,
+                               Compexist.cNseSymbol) || ' ' || case
+                          when (trim(Compexist.series) = 'W3') then
+                           Compexist.series
+                          else
+                           ''
+                        end) OVER(ORDER BY Ldfibs.cTermcode,
+                   Sauda.Cclearexchcode,
+                   Sauda.Cclearbooktypecode,
+                   Sauda.Nclearvallan,
+                   Decode(Sauda.Cclearexchcode,
+                          'BSE ',
+                          Compexist.cBsecode,
+                          Compexist.cNseSymbol) || ' ' || case
+                     when (trim(Compexist.series) = 'W3') then
+                      Compexist.series
+                     else
+                      ''
+                   end) Then
+          Null
+         Else
+          Decode(Sauda.Cclearexchcode,
+                 'BSE ',
+                 Compexist.cBsecode,
+                 Compexist.cNseSymbol) || ' ' || case
+            when (trim(Compexist.series) = 'W3') then
+             Compexist.series
+            else
+             ''
+          end
+       End as cSamescrip,
+       Lag(Decode(Sauda.Cclearexchcode,
+                  'BSE ',
+                  Compexist.cBsecode,
+                  Compexist.cNseSymbol)) OVER(ORDER BY Ldfibs.cTermcode, Sauda.Cclearexchcode, Sauda.Cclearbooktypecode, Sauda.Nclearvallan, Decode(Sauda.Cclearexchcode, 'BSE ', Compexist.cBsecode, Compexist.cNseSymbol)) AS sal_prev
+From Sauda Sauda
+  Join Ldfibs Ldfibs
+    on Ldfibs.Firmnumber = Sauda.Firmnumber
+   and Ldfibs.Oowncode = Sauda.Oowncode
+  Join Company Company
+    on Sauda.Firmnumber = Company.Firmnumber
+   and Sauda.Compcode = Company.Oowncode
+  Join (Select Compexist.Oowncode,
+               Compexist.firmnumber,
+               Compexist.series,
+               Compexist.Exchange,
+               Compexist.Bookshort,
+               Max(Substr(Compexist.Stkcode, 1, 10)) as cBsecode,
+               Max(Compexist.Symbol) as cNseSymbol
+          From Compexist Compexist
+         group by Compexist.Oowncode,
+                  Compexist.Exchange,
+                  Compexist.Bookshort,
+                  Compexist.firmnumber,
+                  Compexist.series) Compexist
+    On Sauda.Compcode = Compexist.Oowncode
+   and Sauda.Cclearexchcode = Compexist.Exchange
+   and Sauda.firmnumber = Compexist.firmnumber
+   and Sauda.Cclearbooktypecode = Compexist.Bookshort
+  Join Tblexchangeparameters Tblexchangeparameters
+    On Sauda.Firmnumber = tblExchangeparameters.cFirmnumber
+   and Sauda.Cclearexchcode = tblExchangeparameters.cExchangecode
+   and tblExchangeparameters.cFayear = '2021-2022'
+  Join Cashorderdetails Cashorderdetails
+    On Sauda.Firmnumber = Cashorderdetails.cFirmnumber
+   and Sauda.Transaction = Cashorderdetails.nTransactionno
+  Join Cldetail Cldetail
+    On Sauda.Firmnumber = Cldetail.Firmnumber
+   and Sauda.Oowncode = Cldetail.Oowncode
+  Left Join (Select Isin.Oowncode, Max(Isin.Isincode) as cIsincode
+               From Isin Isin
+              Where Isin.Firmnumber = 'GEPL-00001'
+                and Isincode like 'IN%'
+              group by Isin.Oowncode) tblIsin
+    On tblIsin.Oowncode = Sauda.Compcode
+ Where Sauda.Orignalno = 0
+   and Sauda.Firmnumber = 'GEPL-00001'
+   and Sauda.Dtoftran = '21-Nov-2024'
+   and Sauda.Oowncode = 'ST1355'
+   and Sauda.exchcode = 'NSE'
+   and Sauda.sterminal != '99999'
+   and ldfibs.family not in ('1V009')
+   and Cashorderdetails.Cctclterminalid not in
+       ('411005089003100',
+        '4000010001017088',
+        '400001001009100',
+        '400001001016100',
+        '400001001017100',
+        '395002060004100',
+        '3950020015004088',
+        '400001001027100',
+        '400001001045100',
+        '400001001027088',
+        '400001001042088',
+        '400001001058100',
+        '4000010001100088',
+        '400001001003100',
+        '4000010001049088',
+        '400001001009100',
+        '4000010001056088',
+        '400001001001100',
+        '4000010001047088',
+        '395002008004100',
+        '3950020041002088',
+        '395002008003100',
+        '3950020041003088',
+        '411005012003100',
+        '4110050009003088',
+        '400001001019100',
+        '400001001044100',
+        '400001001058100',
+        '4000010001100088')
+   and ldfibs.oowncode not in ('01G11A345', '01G11R644', '01M03K114')
+ Group by ldFibs.Firmnumber,
+          Sauda.Cclearexchcode,
+          Sauda.Cclearbooktypecode,
+          Sauda.Nclearvallan,
+          Ldfibs.Oowncode,
+          Ldfibs.cTermcode,
+          Sauda.Compcode,
+          Sauda.nInstitutionalmarker,
+          Cldetail.Institute,
+          Cldetail.Fii,
+          Cldetail.Warehousing,
+          Sauda.nProductcode,
+          Sauda.Strikeprice,
+          Sauda.Optiontype,
+          Cldetail.nNriclient,
+          Sauda.Buysell,
+          Sauda.Oowncode,
+          Compexist.cBsecode,
+          Compexist.cNseSymbol,
+          Sauda.Dtoftran,
+          compexist.series,
+          Tblexchangeparameters.cSebiregistrationnumber,
+          Sauda.Vallan;
+
